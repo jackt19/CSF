@@ -678,16 +678,16 @@ my $retry = 0;
 my $retrytime = 300;
 print "<table class='table table-bordered table-striped'>\n";
 print "<thead><tr><th colspan='2'>Upgrade</th></tr></thead>";
-if (-e "/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck") {
-	open (IN, "<", "/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck");
+if (-e "/etc/configserver/cse.nocheck") {
+	open (IN, "<", "/etc/configserver/cse.nocheck");
 	flock (IN, LOCK_SH);
 	my $time = <IN>;
 	close (IN);
 	chomp $time;
 	$retry = time - $time;
-	if ($retry > $retrytime) {unlink ("/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck")}
+	if ($retry > $retrytime) {unlink ("/etc/configserver/cse.nocheck")}
 }
-unless (-e "/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck") {
+unless (-e "/etc/configserver/cse.nocheck") {
 	my ($status, $text) = &urlget("https://$downloadserver/cse/version.txt");
 	my $actv = $text;
 	my $up = 0;

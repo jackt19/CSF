@@ -18,9 +18,9 @@ chmod 700 /usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse
 cp -avf cse.cgi /usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse.cgi
 chmod -v 700 /usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse.cgi
 
-cp -avf cseversion.txt /usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse/cseversion.txt
+cp -avf version.txt /etc/configserver/cse.version.txt
 cp -avf cse/ /usr/local/cpanel/whostmgr/docroot/cgi/configserver/
-cp -avf downloadservers /usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse/downloadservers
+cp -avf downloadservers /etc/configserver/downloadservers
 
 VERSION=`cat /usr/local/cpanel/version | cut -d '.' -f2`
 if [ "$VERSION" -lt "65" ]; then
@@ -41,12 +41,12 @@ if [ -e "/usr/local/cpanel/bin/register_appconfig" ]; then
     /usr/local/cpanel/bin/register_appconfig /usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse/cse.conf
 
     /bin/rm -f /usr/local/cpanel/whostmgr/docroot/cgi/addon_cse.cgi
-    /bin/rm -f /usr/local/cpanel/whostmgr/docroot/cgi/cseversion.txt
+    /bin/rm -f /etc/configserver/cse.version.txt
     /bin/rm -Rf /usr/local/cpanel/whostmgr/docroot/cgi/cse
 else
     cp -avf cse.cgi /usr/local/cpanel/whostmgr/docroot/cgi/addon_cse.cgi
     chmod -v 700 /usr/local/cpanel/whostmgr/docroot/cgi/addon_cse.cgi
-    cp -avf cseversion.txt /usr/local/cpanel/whostmgr/docroot/cgi/cseversion.txt
+    cp -avf version.txt /etc/configserver/cse.version.txt
     cp -avf cse/ /usr/local/cpanel/whostmgr/docroot/cgi/
     if [ ! -d "/var/cpanel/apps" ]; then
         mkdir /var/cpanel/apps

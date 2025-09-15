@@ -55,7 +55,7 @@ Cpanel::Rlimit::set_rlimit_to_infinity();
 
 $script = "cse.cgi";
 $images = "cse";
-$versionfile = "/usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse/cseversion.txt";
+$versionfile = "/etc/configserver/cse.version.txt";
 
 $webpath = '/';
 $demo = 0;
@@ -688,7 +688,7 @@ if (-e "/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck") {
 	if ($retry > $retrytime) {unlink ("/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck")}
 }
 unless (-e "/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck") {
-	my ($status, $text) = &urlget("https://$downloadserver/cse/cseversion.txt");
+	my ($status, $text) = &urlget("https://$downloadserver/cse/version.txt");
 	my $actv = $text;
 	my $up = 0;
 
@@ -703,14 +703,14 @@ unless (-e "/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck") {
 		}
 	}
 	unless ($up) {
-		sysopen (OUT, "/usr/local/cpanel/whostmgr/docroot/cgi/csenocheck", O_WRONLY | O_CREAT);
+		sysopen (OUT, "/etc/configserver/cse.nocheck", O_WRONLY | O_CREAT);
 		flock (OUT, LOCK_EX);
 		print OUT time;
 		close (OUT);
-		print "<tr><td colspan='2'>Unable to connect to http://www.configserver.com, retry in $retrytime seconds.<br>An Upgrade button will appear here if new version is detected</td></tr>\n";
+		print "<tr><td colspan='2'>Unable to connect to https://configserver.bosen.net, retry in $retrytime seconds.<br>An Upgrade button will appear here if new version is detected</td></tr>\n";
 	}
 } else {
-		print "<tr><td colspan='2'>Unable to connect to http://www.configserver.com, retry in ".($retrytime - $retry)." seconds.<br>An Upgrade button will appear here if new version is detected</td></tr>\n";
+		print "<tr><td colspan='2'>Unable to connect to https://configserver.bosen.net, retry in ".($retrytime - $retry)." seconds.<br>An Upgrade button will appear here if new version is detected</td></tr>\n";
 }
 print "</table></form>\n";
 return;
@@ -1489,7 +1489,7 @@ sub printcmd {
 ## start getdownloadserver
 sub getdownloadserver {
 	my @servers;
-	my $downloadservers = "/usr/local/cpanel/whostmgr/docroot/cgi/configserver/cse/downloadservers";
+	my $downloadservers = "/etc/configserver/downloadservers";
 	my $chosen;
 	if (-e $downloadservers) {
 		open (my $DOWNLOAD, "<", $downloadservers);

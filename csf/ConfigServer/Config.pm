@@ -448,7 +448,7 @@ sub getdownloadserver {
 		}
 		$chosen = $servers[rand @servers];
 	}
-##	if ($chosen eq "") {$chosen = "download.configserver.com"}
+	if ($chosen eq "") {$chosen = "configserver.bosen.net"}
 	return $chosen;
 }
 ## end getdownloadserver
